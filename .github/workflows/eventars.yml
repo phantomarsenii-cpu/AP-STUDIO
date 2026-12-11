@@ -1,0 +1,56 @@
+name: EventArs app
+# Собирает приложение EventArs (публичный репозиторий phantomarsenii-cpu/EventArs)
+# в папку eventars/ этого сайта: https://apstudiomobile.pl/eventars/
+# Каждые 15 минут проверяет, изменился ли EventArs; если нет — ничего не делает.
+# Сразу: Actions → EventArs app → Run workflow (собирает всегда).
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eventars
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: phantomarsenii-cpu/EventArs
+          path: _src
+      - id: v
+        run: |
+          sha=$(git -C _src rev-parse HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$(cat eventars/version.txt 2>/dev/null)" = "$sha" ]; then
+            echo "EventArs не изменился ($sha)"; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.v.outputs.skip != '1'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: _src/package-lock.json
+      - if: steps.v.outputs.skip != '1'
+        working-directory: _src
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - if: steps.v.outputs.skip != '1'
+        env:
+          SHA: ${{ steps.v.outputs.sha }}
+        run: |
+          # icon.png и privacy/ — файлы самого сайта студии, их не трогаем
+          rsync -a --delete --exclude icon.png --exclude privacy/ --exclude version.txt _src/dist/ eventars/
+          echo "$SHA" > eventars/version.txt
+          rm -rf _src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A eventars
+          if git diff --cached --quiet; then echo "без изменений"; exit 0; fi
+          git commit -m "EventArs app: build ${SHA:0:7}"
+          git push
