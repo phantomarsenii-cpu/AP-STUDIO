@@ -1,0 +1,23 @@
+# AP Studio
+
+> AP Studio (apstudiomobile.pl) is an independent mobile studio from Łódź, Poland. It builds Android apps for people who earn on their own: sellers without a registered company, taxi drivers and couriers, and venue owners.
+
+## Apps
+
+- [FinArs](https://apstudiomobile.pl/finars/): Android app for działalność nierejestrowana (unregistered small business in Poland). Tracks the quarterly revenue limit (10 813,50 zł in 2026, 11 137,50 zł from 1 January 2027) with alerts at 80% and 95%, keeps the sales record (ewidencja sprzedaży), issues bills and invoices for private individuals only (no company invoices, no KSeF), prepares data for PIT-36, and compares tax forms (działalność nierejestrowana, JDG, spółka). Languages: Polish, English, Ukrainian, Russian. Google Play: https://play.google.com/store/apps/details?id=com.finars.app
+- [WayArs](https://apstudiomobile.pl/wayars/): Android order assistant for taxi drivers and couriers. Reads new orders from Uber, Bolt, Wolt, FreeNow, Stuart and other apps and shows in a floating window whether the order pays off: earnings per km and per minute, and the net amount after fuel, tax and commission. Statistics, work profiles, home-screen widget and the helper chameleon Wayo. 17 languages. WayArs is independent and not affiliated with these services. Google Play: https://play.google.com/store/apps/details?id=com.wayars.app
+- [EventArs](https://apstudiomobile.pl/eventars/): web app for venue booking: a booking calendar for halls and rooms, clients, deposits and team access. Languages: Polish, English, Russian.
+
+## Privacy
+
+- [FinArs privacy policy](https://apstudiomobile.pl/finars/privacy/)
+- [WayArs privacy policy](https://apstudiomobile.pl/wayars/privacy/)
+- [WayArs data deletion](https://apstudiomobile.pl/wayars/delete-data/)
+- [EventArs privacy policy](https://apstudiomobile.pl/eventars/privacy/)
+
+## Contact
+
+- E-mail: apstudiomobile@gmail.com
+- Instagram: https://www.instagram.com/apstudiomobile.pl/
+- TikTok: https://www.tiktok.com/@finars_app (FinArs), https://www.tiktok.com/@wayars_app (WayArs)
+- YouTube: https://www.youtube.com/@apstudiomobile

@@ -2,7 +2,7 @@
 # update_site-ap-studio.sh  (AP-STUDIO repo, run from its root)
 # One script for the studio site:
 #  1) ALWAYS: adds an Instagram button to the CONTACT block of index.html
-#     (between TikTok and Telegram) -> https://www.instagram.com/apstudiomobile/
+#     (between TikTok and Telegram) -> https://www.instagram.com/apstudiomobile.pl/
 #  2) ONLY with the flag  --with-privacy : updates the WayArs privacy policy
 #     (wayars/privacy/index.html, EN/PL/RU/UK, date October 8, 2026).
 #     Use the flag together with the app release that carries the new in-app policy,
@@ -23,7 +23,7 @@ else:
     if s.count(anchor) != 1:
         raise SystemExit("anchor for the Telegram button found %d times (expected 1)" % s.count(anchor))
     btn = (
-        '}),v("a",{href:"https://www.instagram.com/apstudiomobile/",target:"_blank",rel:"noopener noreferrer",'
+        '}),v("a",{href:"https://www.instagram.com/apstudiomobile.pl/",target:"_blank",rel:"noopener noreferrer",'
         'className:"group w-full h-[56px] rounded-[16px] bg-[#121B36] border border-white/[0.08] text-white flex items-center '
         'justify-center gap-3 text-[15px] tracking-[-0.01em] active:scale-[0.98] transition-all hover:bg-[#172246] hover:border-white/[0.12]",'
         'style:{fontFamily:"Rajdhani, sans-serif",fontWeight:700},children:['
