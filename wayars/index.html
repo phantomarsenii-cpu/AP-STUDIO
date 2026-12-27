@@ -213,7 +213,7 @@
         </button>
         <div class="lang-menu" id="langMenu" role="listbox"></div>
       </div>
-      <a class="btn btn-sm dl-top gp-link" href="https://play.google.com/store/apps/details?id=com.wayars.app" target="_blank" rel="noopener" data-i18n="cta_download">Download</a>
+      <a class="btn btn-sm dl-top gp-link" href="https://play.google.com/store/apps/details?id=com.wayars.app&amp;referrer=utm_source%3Dapp_page%26utm_medium%3Dsite%26utm_campaign%3Dwayars" target="_blank" rel="noopener" data-i18n="cta_download">Download</a>
     </div>
   </div>
 </header>
@@ -227,7 +227,7 @@
         <h1><span data-i18n="hero_title_1">Know in a second</span> <span class="accent" data-i18n="hero_title_2">whether an order is worth it</span></h1>
         <p class="lead" data-i18n="hero_sub">WayArs reads new orders from Uber, Bolt, Wolt, FreeNow and other apps and instantly shows the net amount after fuel and tax — and whether the order pays off.</p>
         <div class="cta-row">
-          <a class="btn gplay gp-link" href="https://play.google.com/store/apps/details?id=com.wayars.app" target="_blank" rel="noopener">
+          <a class="btn gplay gp-link" href="https://play.google.com/store/apps/details?id=com.wayars.app&amp;referrer=utm_source%3Dapp_page%26utm_medium%3Dsite%26utm_campaign%3Dwayars" target="_blank" rel="noopener">
             <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="M2 1.5 L17 16 L2 30.5 C1.3 30.1 1 29.4 1 28.6 V3.4 C1 2.6 1.3 1.9 2 1.5Z" fill="#00C853"/><path d="M17 16 L21.8 11.3 L26.6 14 C28.4 15 28.4 17 26.6 18 L21.8 20.7Z" fill="#FFB300"/><path d="M2 1.5 C2.6 1.1 3.5 1.1 4.3 1.6 L21.8 11.3 L17 16Z" fill="#3B82F6"/><path d="M2 30.5 L17 16 L21.8 20.7 L4.3 30.4 C3.5 30.9 2.6 30.9 2 30.5Z" fill="#FF5252"/></svg>
             <span class="t"><small data-i18n="gp_small">Get it on</small><strong>Google Play</strong></span>
           </a>
@@ -333,7 +333,7 @@
         <h2 data-i18n="dl_title">Start earning smarter today</h2>
         <p data-i18n="dl_sub">Download WayArs from Google Play and try it for free.</p>
         <div class="cta-row">
-          <a class="btn gplay gp-link" href="https://play.google.com/store/apps/details?id=com.wayars.app" target="_blank" rel="noopener">
+          <a class="btn gplay gp-link" href="https://play.google.com/store/apps/details?id=com.wayars.app&amp;referrer=utm_source%3Dapp_page%26utm_medium%3Dsite%26utm_campaign%3Dwayars" target="_blank" rel="noopener">
             <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="M2 1.5 L17 16 L2 30.5 C1.3 30.1 1 29.4 1 28.6 V3.4 C1 2.6 1.3 1.9 2 1.5Z" fill="#00C853"/><path d="M17 16 L21.8 11.3 L26.6 14 C28.4 15 28.4 17 26.6 18 L21.8 20.7Z" fill="#FFB300"/><path d="M2 1.5 C2.6 1.1 3.5 1.1 4.3 1.6 L21.8 11.3 L17 16Z" fill="#3B82F6"/><path d="M2 30.5 L17 16 L21.8 20.7 L4.3 30.4 C3.5 30.9 2.6 30.9 2 30.5Z" fill="#FF5252"/></svg>
             <span class="t"><small data-i18n="gp_small">Get it on</small><strong>Google Play</strong></span>
           </a>
@@ -375,7 +375,7 @@
 </footer>
 
 <script>
-const PLAY_URL = "https://play.google.com/store/apps/details?id=com.wayars.app";
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.wayars.app&referrer=utm_source%3Dapp_page%26utm_medium%3Dsite%26utm_campaign%3Dwayars";
 
 /* Same 17 languages as the app. Keys missing in a language fall back to English. */
 const LANGS = [
@@ -744,5 +744,7 @@ applyLang(detectLang(), false);
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold:.12}) : null;
 document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 </script>
+<script>/* счётчик нажатий на кнопки приложений: только название кнопки, без данных о человеке */
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var m=/play\.google\.com\/store\/apps\/details\?id=com\.(wayars|finars)\.app/.exec(a.href),l=m?m[1]:"";if(l)try{navigator.sendBeacon("https://go-stats.eventars.workers.dev/c?l="+l+"-pg")}catch(x){}},true);</script>
 </body>
 </html>
