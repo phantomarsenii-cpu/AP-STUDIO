@@ -218,7 +218,7 @@
   <div class="langs" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="false" lang="en">EN</button><button type="button" data-set="pl" aria-pressed="false" lang="pl">PL</button><button type="button" data-set="ru" aria-pressed="false" lang="ru">RU</button><button type="button" data-set="uk" aria-pressed="false" lang="uk">UK</button></div>
 </div>
 <div class="lang" data-lang="en" lang="en">
-<header class="hero"><h1>Privacy Policy</h1><p class="updated">Last updated: December 27, 2026</p></header>
+<header class="hero"><h1>Privacy Policy</h1><p class="updated">Last updated: January 1, 2027</p></header>
 <div class="intro">We respect your privacy. The FinArs app is designed so that the user's financial and business data is stored locally on their device. The app does not have its own server for storing users' financial data.</div>
 <section class="card"><h2><span class="num">1.</span> Data controller</h2>
 <p>The controller of personal data processed in connection with the use of the FinArs app is Arsenii Panicev, acting as an independent developer within the AP STUDIO project.</p>
@@ -234,6 +234,7 @@
 <li>data on products and inventory levels;</li>
 <li>stocktaking data;</li>
 <li>photos of receipts attached to transactions;</li>
+<li>recipes, material costs and customer orders with deposits;</li>
 <li>locally created reports and other data related to the user's business activity.</li>
 </ul>
 <p>The controller does not maintain its own cloud database containing the above information.</p>
@@ -264,6 +265,7 @@
 <p>No other data from the app (e.g. prices, inventory levels, invoice or counterparty data) is sent to Open Food Facts. If the request fails or the product is not found, the user can enter the name manually. The search takes place only in response to the user scanning a code.</p>
 <p>Open Food Facts Privacy Policy: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (app updates)</strong></p><p>FinArs may ask Google Play whether a newer version of the app is available (Google Play in-app updates API). No financial or business data from the app is sent for this purpose.</p><p>Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Google ML Kit (reading receipts)</strong></p><p>When the user adds a photo of a receipt, FinArs reads the amount, the date and the shop name from it. Reading takes place on the device, using text recognition from Google Play services. The photo and the recognised text are not sent to us or to Google.</p><p>To keep this feature working, the ML Kit library may send Google technical information about its own operation: device and app information, an identifier of the installation, performance data and errors. This does not include the content of receipts or data entered into the app.</p><p>Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Anonymous install statistics (our own counter)</strong></p><p>After you install FinArs from our link, the app tells our own counter only step names, once per install: first launch (and where the install came from: a social network, our website, an invitation from a friend or Google Play itself — Google Play passes this in the install referrer), accepting the terms, finishing the intro, adding the first sale and starting a subscription. Existing users only report once that they updated. No device ID, account, IP log, amounts, financial or business data is sent, and these counts cannot be linked to you.</p>
 </section>
 <section class="card"><h2><span class="num">5.</span> Financial data and data shared with external services</h2>
@@ -295,10 +297,10 @@
 </section>
 <section class="card"><h2><span class="num">8.</span> App permissions</h2>
 <p>FinArs may use the following device permissions:</p>
-<p><strong>Camera</strong> — may be used to scan product barcodes and take photos of receipts.</p>
+<p><strong>Camera</strong> — may be used to scan product barcodes and take photos of receipts. The text of a receipt is read on the device.</p>
 <p><strong>Notifications</strong> — may be used to remind you of invoice payment deadlines, limits and other events related to the operation of the app.</p>
 <p><strong>Storage / file access</strong> — on devices and system versions that require it, file access may be used to save, read or export backups, reports and other files created by the user.</p>
-<p><strong>Internet access</strong> — the Internet connection is used only by features that require communication with external services: handling subscriptions, ads and searching for product names by barcode (Open Food Facts).</p>
+<p><strong>Internet access</strong> — the Internet connection is used only by features that require communication with external services: handling subscriptions, ads and searching for product names by barcode (Open Food Facts), checking for app updates and anonymous statistics, and downloading the text recognition module and its technical diagnostics (Google ML Kit).</p>
 <p>FinArs does not use the Internet connection to send the user's local financial database to the controller's server.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Data retention and deletion</h2>
@@ -340,7 +342,7 @@
 <footer>© 2026 FinArs &amp; AP STUDIO. All rights reserved.</footer>
 </div>
 <div class="lang" data-lang="pl" lang="pl">
-<header class="hero"><h1>Polityka prywatności</h1><p class="updated">Ostatnia aktualizacja: 27 grudnia 2026 r.</p></header>
+<header class="hero"><h1>Polityka prywatności</h1><p class="updated">Ostatnia aktualizacja: 1 stycznia 2027 r.</p></header>
 <div class="intro">Szanujemy Twoją prywatność. Aplikacja FinArs została zaprojektowana w taki sposób, aby dane finansowe i biznesowe użytkownika były przechowywane lokalnie na jego urządzeniu. Aplikacja nie posiada własnego serwera do przechowywania danych finansowych użytkowników.</div>
 <section class="card"><h2><span class="num">1.</span> Administrator danych</h2>
 <p>Administratorem danych osobowych przetwarzanych w związku z korzystaniem z aplikacji FinArs jest Arsenii Panicev, działający jako niezależny twórca w ramach projektu AP STUDIO.</p>
@@ -356,6 +358,7 @@
 <li>danych dotyczących produktów i stanów magazynowych;</li>
 <li>danych dotyczących inwentaryzacji;</li>
 <li>zdjęć paragonów dodanych do transakcji;</li>
+<li>przepisów, kosztów materiałów oraz zamówień klientów z zadatkami;</li>
 <li>lokalnie utworzonych raportów i innych danych związanych z działalnością użytkownika.</li>
 </ul>
 <p>Administrator nie prowadzi własnej chmurowej bazy danych zawierającej powyższe informacje.</p>
@@ -386,6 +389,7 @@
 <p>Do Open Food Facts nie są przesyłane żadne inne dane z aplikacji (np. ceny, stany magazynowe, dane faktur czy kontrahentów). Jeżeli zapytanie się nie powiedzie lub produkt nie zostanie znaleziony, użytkownik może wprowadzić nazwę ręcznie. Wyszukiwanie następuje wyłącznie w reakcji na skanowanie kodu przez użytkownika.</p>
 <p>Polityka prywatności Open Food Facts: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (aktualizacje aplikacji)</strong></p><p>FinArs może pytać Google Play, czy dostępna jest nowsza wersja aplikacji (API aktualizacji w aplikacji Google Play). W tym celu nie są przesyłane żadne dane finansowe ani biznesowe z aplikacji.</p><p>Polityka prywatności Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Google ML Kit (odczyt paragonów)</strong></p><p>Gdy użytkownik doda zdjęcie paragonu, FinArs odczytuje z niego kwotę, datę i nazwę sklepu. Odczyt odbywa się na urządzeniu, za pomocą rozpoznawania tekstu z Usług Google Play. Zdjęcie i odczytany tekst nie są wysyłane ani do nas, ani do Google.</p><p>Aby ta funkcja działała poprawnie, biblioteka ML Kit może przesyłać do Google informacje techniczne o swoim działaniu: informacje o urządzeniu i aplikacji, identyfikator instalacji, dane o wydajności i błędach. Nie obejmuje to treści paragonów ani danych wpisanych w aplikacji.</p><p>Polityka prywatności Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Anonimowa statystyka instalacji (nasz własny licznik)</strong></p><p>Po instalacji FinArs z naszego linku aplikacja wysyła do naszego licznika tylko nazwy kroków, raz na instalację: pierwsze uruchomienie (i skąd pochodzi instalacja: z sieci społecznościowej, z naszej strony, z zaproszenia od znajomego czy z samego Google Play — Google Play przekazuje to w danych instalacji), akceptacja regulaminu, ukończenie wprowadzenia, dodanie pierwszej sprzedaży i rozpoczęcie subskrypcji. Dotychczasowi użytkownicy zgłaszają tylko raz, że zaktualizowali aplikację. Nie wysyłamy identyfikatora urządzenia, konta, dzienników IP, kwot ani żadnych danych finansowych lub biznesowych, a tych liczników nie da się powiązać z Tobą.</p>
 </section>
 <section class="card"><h2><span class="num">5.</span> Dane finansowe i dane przekazywane usługom zewnętrznym</h2>
@@ -417,10 +421,10 @@
 </section>
 <section class="card"><h2><span class="num">8.</span> Uprawnienia aplikacji</h2>
 <p>FinArs może korzystać z następujących uprawnień urządzenia:</p>
-<p><strong>Aparat</strong> — może być wykorzystywany do skanowania kodów kreskowych produktów oraz wykonywania zdjęć paragonów.</p>
+<p><strong>Aparat</strong> — może być wykorzystywany do skanowania kodów kreskowych produktów oraz wykonywania zdjęć paragonów. Tekst paragonu jest odczytywany na urządzeniu.</p>
 <p><strong>Powiadomienia</strong> — mogą być wykorzystywane do przypominania o terminach płatności faktur, limitach oraz innych zdarzeniach związanych z funkcjonowaniem aplikacji.</p>
 <p><strong>Dostęp do pamięci / plików</strong> — na urządzeniach i wersjach systemu, które tego wymagają, dostęp do plików może być wykorzystywany do zapisywania, odczytywania lub eksportowania kopii zapasowych, raportów oraz innych plików utworzonych przez użytkownika.</p>
-<p><strong>Dostęp do Internetu</strong> — połączenie z Internetem jest wykorzystywane wyłącznie przez funkcje wymagające komunikacji z usługami zewnętrznymi: obsługę subskrypcji, reklamy oraz wyszukiwanie nazw produktów po kodzie kreskowym (Open Food Facts).</p>
+<p><strong>Dostęp do Internetu</strong> — połączenie z Internetem jest wykorzystywane wyłącznie przez funkcje wymagające komunikacji z usługami zewnętrznymi: obsługę subskrypcji, reklamy oraz wyszukiwanie nazw produktów po kodzie kreskowym (Open Food Facts), sprawdzanie aktualizacji i anonimową statystykę oraz pobranie modułu rozpoznawania tekstu i jego diagnostykę techniczną (Google ML Kit).</p>
 <p>FinArs nie wykorzystuje połączenia z Internetem do przesyłania lokalnej bazy danych finansowych użytkownika na serwer administratora.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Przechowywanie i usuwanie danych</h2>
@@ -462,7 +466,7 @@
 <footer>© 2026 FinArs &amp; AP STUDIO. Wszystkie prawa zastrzeżone.</footer>
 </div>
 <div class="lang" data-lang="ru" lang="ru">
-<header class="hero"><h1>Политика конфиденциальности</h1><p class="updated">Последнее обновление: 27 декабря 2026 г.</p></header>
+<header class="hero"><h1>Политика конфиденциальности</h1><p class="updated">Последнее обновление: 1 января 2027 г.</p></header>
 <div class="intro">Мы уважаем вашу конфиденциальность. Приложение FinArs разработано так, чтобы финансовые и бизнес-данные пользователя хранились локально на его устройстве. У приложения нет собственного сервера для хранения финансовых данных пользователей.</div>
 <section class="card"><h2><span class="num">1.</span> Администратор данных</h2>
 <p>Администратором персональных данных, обрабатываемых в связи с использованием приложения FinArs, является Arsenii Panicev, действующий как независимый разработчик в рамках проекта AP STUDIO.</p>
@@ -478,6 +482,7 @@
 <li>данным о товарах и складских остатках;</li>
 <li>данным об инвентаризации;</li>
 <li>фотографиям чеков, добавленным к транзакциям;</li>
+<li>рецептам, стоимости материалов и заказам клиентов с задатками;</li>
 <li>локально созданным отчётам и другим данным, связанным с деятельностью пользователя.</li>
 </ul>
 <p>Администратор не ведёт собственной облачной базы данных, содержащей перечисленную выше информацию.</p>
@@ -508,6 +513,7 @@
 <p>В Open Food Facts не передаются никакие другие данные из приложения (например, цены, складские остатки, данные счетов-фактур или контрагентов). Если запрос не удался или товар не найден, пользователь может ввести название вручную. Поиск выполняется только в ответ на сканирование кода пользователем.</p>
 <p>Политика конфиденциальности Open Food Facts: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (обновления приложения)</strong></p><p>FinArs может запрашивать у Google Play, доступна ли новая версия приложения (API обновлений внутри приложения Google Play). Для этого никакие финансовые и бизнес-данные из приложения не передаются.</p><p>Политика конфиденциальности Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Google ML Kit (чтение чеков)</strong></p><p>Когда пользователь добавляет фото чека, FinArs читает с него сумму, дату и название магазина. Чтение происходит на устройстве, с помощью распознавания текста из Сервисов Google Play. Фото и распознанный текст не отправляются ни нам, ни Google.</p><p>Чтобы эта функция работала исправно, библиотека ML Kit может отправлять Google технические сведения о своей работе: сведения об устройстве и приложении, идентификатор установки, данные о быстродействии и ошибках. Содержимое чеков и данные, введённые в приложении, в них не входят.</p><p>Политика конфиденциальности Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Анонимная статистика установок (наш собственный счётчик)</strong></p><p>После установки FinArs по нашей ссылке приложение сообщает нашему счётчику только названия шагов, один раз на установку: первый запуск (и откуда пришла установка: из соцсети, с нашего сайта, по приглашению друга или из самого Google Play — Google Play передаёт это в данных установки), принятие условий, прохождение знакомства, добавление первой продажи и оформление подписки. Прежние пользователи один раз сообщают только, что обновили приложение. Идентификатор устройства, аккаунт, журналы IP, суммы, финансовые и бизнес-данные не отправляются, и связать эти счётчики с вами нельзя.</p>
 </section>
 <section class="card"><h2><span class="num">5.</span> Финансовые данные и данные, передаваемые внешним сервисам</h2>
@@ -539,10 +545,10 @@
 </section>
 <section class="card"><h2><span class="num">8.</span> Разрешения приложения</h2>
 <p>FinArs может использовать следующие разрешения устройства:</p>
-<p><strong>Камера</strong> — может использоваться для сканирования штрихкодов товаров и фотографирования чеков.</p>
+<p><strong>Камера</strong> — может использоваться для сканирования штрихкодов товаров и фотографирования чеков. Текст чека читается на устройстве.</p>
 <p><strong>Уведомления</strong> — могут использоваться для напоминаний о сроках оплаты счетов-фактур, лимитах и других событиях, связанных с работой приложения.</p>
 <p><strong>Доступ к памяти / файлам</strong> — на устройствах и версиях системы, где это требуется, доступ к файлам может использоваться для сохранения, чтения или экспорта резервных копий, отчётов и других файлов, созданных пользователем.</p>
-<p><strong>Доступ в интернет</strong> — подключение к интернету используется только функциями, которым нужна связь с внешними сервисами: обслуживание подписок, реклама и поиск названий товаров по штрихкоду (Open Food Facts).</p>
+<p><strong>Доступ в интернет</strong> — подключение к интернету используется только функциями, которым нужна связь с внешними сервисами: обслуживание подписок, реклама и поиск названий товаров по штрихкоду (Open Food Facts), проверка обновлений и анонимная статистика, а также загрузка модуля распознавания текста и его техническая диагностика (Google ML Kit).</p>
 <p>FinArs не использует подключение к интернету для передачи локальной финансовой базы данных пользователя на сервер администратора.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Хранение и удаление данных</h2>
@@ -584,7 +590,7 @@
 <footer>© 2026 FinArs &amp; AP STUDIO. Все права защищены.</footer>
 </div>
 <div class="lang" data-lang="uk" lang="uk">
-<header class="hero"><h1>Політика конфіденційності</h1><p class="updated">Останнє оновлення: 27 грудня 2026 р.</p></header>
+<header class="hero"><h1>Політика конфіденційності</h1><p class="updated">Останнє оновлення: 1 січня 2027 р.</p></header>
 <div class="intro">Ми поважаємо вашу конфіденційність. Застосунок FinArs розроблено так, щоб фінансові та бізнес-дані користувача зберігалися локально на його пристрої. Застосунок не має власного сервера для зберігання фінансових даних користувачів.</div>
 <section class="card"><h2><span class="num">1.</span> Адміністратор даних</h2>
 <p>Адміністратором персональних даних, що обробляються у зв’язку з використанням застосунку FinArs, є Arsenii Panicev, який діє як незалежний розробник у межах проєкту AP STUDIO.</p>
@@ -600,6 +606,7 @@
 <li>даних про товари та складські залишки;</li>
 <li>даних про інвентаризацію;</li>
 <li>фотографій чеків, доданих до транзакцій;</li>
+<li>рецептів, вартості матеріалів і замовлень клієнтів із завдатками;</li>
 <li>локально створених звітів та інших даних, пов’язаних із діяльністю користувача.</li>
 </ul>
 <p>Адміністратор не веде власної хмарної бази даних, що містить наведену вище інформацію.</p>
@@ -630,6 +637,7 @@
 <p>До Open Food Facts не передаються жодні інші дані із застосунку (наприклад, ціни, складські залишки, дані рахунків-фактур чи контрагентів). Якщо запит не вдався або товар не знайдено, користувач може ввести назву вручну. Пошук виконується лише у відповідь на сканування коду користувачем.</p>
 <p>Політика конфіденційності Open Food Facts: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (оновлення застосунку)</strong></p><p>FinArs може запитувати в Google Play, чи доступна нова версія застосунку (API оновлень усередині застосунку Google Play). Для цього жодні фінансові та бізнес-дані із застосунку не передаються.</p><p>Політика конфіденційності Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Google ML Kit (читання чеків)</strong></p><p>Коли користувач додає фото чека, FinArs читає з нього суму, дату й назву магазину. Читання відбувається на пристрої, за допомогою розпізнавання тексту з Сервісів Google Play. Фото й розпізнаний текст не надсилаються ні нам, ні Google.</p><p>Щоб ця функція працювала справно, бібліотека ML Kit може надсилати Google технічні відомості про свою роботу: відомості про пристрій і застосунок, ідентифікатор установлення, дані про швидкодію та помилки. Вміст чеків і дані, введені в застосунку, до них не входять.</p><p>Політика конфіденційності Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Анонімна статистика встановлень (наш власний лічильник)</strong></p><p>Після встановлення FinArs за нашим посиланням застосунок повідомляє нашому лічильнику лише назви кроків, один раз на встановлення: перший запуск (і звідки прийшло встановлення: із соцмережі, з нашого сайту, за запрошенням друга чи з самого Google Play — Google Play передає це в даних встановлення), прийняття умов, проходження знайомства, додавання першого продажу та оформлення підписки. Попередні користувачі один раз повідомляють лише, що оновили застосунок. Ідентифікатор пристрою, обліковий запис, журнали IP, суми, фінансові та бізнес-дані не надсилаються, і пов’язати ці лічильники з вами неможливо.</p>
 </section>
 <section class="card"><h2><span class="num">5.</span> Фінансові дані та дані, що передаються зовнішнім сервісам</h2>
@@ -661,10 +669,10 @@
 </section>
 <section class="card"><h2><span class="num">8.</span> Дозволи застосунку</h2>
 <p>FinArs може використовувати такі дозволи пристрою:</p>
-<p><strong>Камера</strong> — може використовуватися для сканування штрихкодів товарів і фотографування чеків.</p>
+<p><strong>Камера</strong> — може використовуватися для сканування штрихкодів товарів і фотографування чеків. Текст чека читається на пристрої.</p>
 <p><strong>Сповіщення</strong> — можуть використовуватися для нагадувань про строки оплати рахунків-фактур, ліміти та інші події, пов’язані з роботою застосунку.</p>
 <p><strong>Доступ до пам’яті / файлів</strong> — на пристроях і версіях системи, де це потрібно, доступ до файлів може використовуватися для збереження, читання або експорту резервних копій, звітів та інших файлів, створених користувачем.</p>
-<p><strong>Доступ до інтернету</strong> — з’єднання з інтернетом використовується лише функціями, яким потрібен зв’язок із зовнішніми сервісами: обслуговування підписок, реклама та пошук назв товарів за штрихкодом (Open Food Facts).</p>
+<p><strong>Доступ до інтернету</strong> — з’єднання з інтернетом використовується лише функціями, яким потрібен зв’язок із зовнішніми сервісами: обслуговування підписок, реклама та пошук назв товарів за штрихкодом (Open Food Facts), перевірка оновлень і анонімна статистика, а також завантаження модуля розпізнавання тексту та його технічна діагностика (Google ML Kit).</p>
 <p>FinArs не використовує з’єднання з інтернетом для передавання локальної фінансової бази даних користувача на сервер адміністратора.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Зберігання та видалення даних</h2>
