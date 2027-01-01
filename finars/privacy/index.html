@@ -240,6 +240,7 @@
 <p>The controller does not maintain its own cloud database containing the above information.</p>
 <p>If the user exports or backs up data on their own, the file is saved in a location on the device chosen by the user, or in a location the user chooses when sharing or saving the file. The app does not use the automatic Android system backup for its data.</p>
 <p>Invoice PDF files generated in the app are saved automatically in the Documents/FinArs/Invoices folder on your device, so other apps that you allow to access your files may be able to read them. You can delete them at any time with your file manager.</p>
+<p>It leaves the device only when you export it, share it or turn on the backup in your Google account.</p>
 </section>
 <section class="card"><h2><span class="num">3.</span> PIN code and app security</h2>
 <p>If the user protects the app with a PIN code, the code is not stored in plain form. Only its cryptographic hash, together with a random salt, is saved in the app's storage on the device. The PIN code and its hash are not sent to the controller's servers.</p>
@@ -265,6 +266,7 @@
 <p>No other data from the app (e.g. prices, inventory levels, invoice or counterparty data) is sent to Open Food Facts. If the request fails or the product is not found, the user can enter the name manually. The search takes place only in response to the user scanning a code.</p>
 <p>Open Food Facts Privacy Policy: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (app updates)</strong></p><p>FinArs may ask Google Play whether a newer version of the app is available (Google Play in-app updates API). No financial or business data from the app is sent for this purpose.</p><p>Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Google Drive (backup in your account)</strong></p><p>Works only if you connect your Google account. Once a day, and when you tap the button, the app saves a copy to a hidden app folder on your own Google Drive: income and expenses, receipts, bills with their PDFs, clients, stock, recipes, orders, photos and settings. The PIN and the personal data for PIT are not included. The app asks only for access to its own folder and cannot see your other files. We have no access to the copy. The email address of the chosen account is stored only on the phone. You can disconnect the account and delete all copies in the app. Use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements.</p><p>Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Google ML Kit (reading receipts)</strong></p><p>When the user adds a photo of a receipt, FinArs reads the amount, the date and the shop name from it. Reading takes place on the device, using text recognition from Google Play services. The photo and the recognised text are not sent to us or to Google.</p><p>To keep this feature working, the ML Kit library may send Google technical information about its own operation: device and app information, an identifier of the installation, performance data and errors. This does not include the content of receipts or data entered into the app.</p><p>Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Anonymous install statistics (our own counter)</strong></p><p>After you install FinArs from our link, the app tells our own counter only step names, once per install: first launch (and where the install came from: a social network, our website, an invitation from a friend or Google Play itself — Google Play passes this in the install referrer), accepting the terms, finishing the intro, adding the first sale and starting a subscription. Existing users only report once that they updated. No device ID, account, IP log, amounts, financial or business data is sent, and these counts cannot be linked to you.</p>
 </section>
@@ -280,6 +282,7 @@
 <li>photos of receipts.</li>
 </ul>
 <p>This data remains locally on the user's device, except where the user exports, shares or sends it outside the app on their own. The only information related to the inventory module that leaves the device is the number of the scanned barcode sent to Open Food Facts, as described in section 4.</p>
+<p>If you turn on the Google backup, a copy of this data is saved on your own Google Drive.</p>
 </section>
 <section class="card"><h2><span class="num">6.</span> Legal bases for processing</h2>
 <p>To the extent that FinArs processes personal data, it does so on the following legal bases (GDPR):</p>
@@ -289,18 +292,20 @@
 <li><strong>searching for a product name by barcode</strong> — Art. 6(1)(b) GDPR (providing a function requested by the user);</li>
 <li><strong>contact with the controller (e-mail messages)</strong> — Art. 6(1)(f) GDPR (legitimate interest in responding) or point (b), where the contact concerns a contract;</li>
 <li><strong>ensuring security and establishing or defending legal claims</strong> — Art. 6(1)(f) GDPR.</li>
+<li><strong>Backup in your Google account</strong> — Art. 6(1)(b) (a feature you turn on yourself).</li>
 </ul>
 </section>
 <section class="card"><h2><span class="num">7.</span> Transfer of data outside the European Economic Area</h2>
 <p>The service providers listed in section 4, in particular Google and RevenueCat, may process data outside the European Economic Area, including in the United States. Such transfers take place on the basis of mechanisms provided for in the GDPR and used by these providers, for example a European Commission adequacy decision or standard contractual clauses. Details can be found in the privacy policies of the individual providers.</p>
 <p>FinArs does not transfer the user's locally stored financial and business data outside the EEA.</p>
+<p>If you turn on the Google backup, Google stores the copy on your account under its own terms.</p>
 </section>
 <section class="card"><h2><span class="num">8.</span> App permissions</h2>
 <p>FinArs may use the following device permissions:</p>
-<p><strong>Camera</strong> — may be used to scan product barcodes and take photos of receipts. The text of a receipt is read on the device.</p>
+<p><strong>Camera</strong> — may be used to scan product barcodes and take photos of receipts and products. The text of a receipt is read on the device.</p>
 <p><strong>Notifications</strong> — may be used to remind you of invoice payment deadlines, limits and other events related to the operation of the app.</p>
 <p><strong>Storage / file access</strong> — on devices and system versions that require it, file access may be used to save, read or export backups, reports and other files created by the user.</p>
-<p><strong>Internet access</strong> — the Internet connection is used only by features that require communication with external services: handling subscriptions, ads and searching for product names by barcode (Open Food Facts), checking for app updates and anonymous statistics, and downloading the text recognition module and its technical diagnostics (Google ML Kit).</p>
+<p><strong>Internet access</strong> — the Internet connection is used only by features that require communication with external services: handling subscriptions, ads and searching for product names by barcode (Open Food Facts), checking for app updates and anonymous statistics, and downloading the text recognition module and its technical diagnostics (Google ML Kit). The connection is also used for the backup in the user’s Google account, if the user turns it on.</p>
 <p>FinArs does not use the Internet connection to send the user's local financial database to the controller's server.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Data retention and deletion</h2>
@@ -308,6 +313,7 @@
 <p>The user can manage local data from within the app, including deleting data using the available FinArs features.</p>
 <p>Messages sent to the controller's e-mail address are kept for the time necessary to handle the request and, where needed, for a period allowing the establishment or defense of legal claims.</p>
 <p>Data processed by external providers, such as Google, RevenueCat or Open Food Facts, is subject to the retention and deletion rules set by those providers and to applicable law.</p>
+<p>Copies on your Google Drive stay there until you delete them: in the app (Disconnect account -> Disconnect and delete the backups) or in the Google Drive settings, under connected apps. Clearing the data on the phone does not delete them.</p>
 </section>
 <section class="card"><h2><span class="num">10.</span> User rights</h2>
 <p>To the extent that the GDPR applies to the processing of the user's personal data, the user may in particular have the right to:</p>
@@ -364,6 +370,7 @@
 <p>Administrator nie prowadzi własnej chmurowej bazy danych zawierającej powyższe informacje.</p>
 <p>Jeżeli użytkownik samodzielnie eksportuje lub tworzy kopię zapasową danych, plik jest zapisywany w wybranym przez użytkownika miejscu na urządzeniu lub w miejscu, które użytkownik sam wybierze podczas udostępniania lub zapisywania pliku. Aplikacja nie korzysta z automatycznej kopii zapasowej systemu Android dla swoich danych.</p>
 <p>Pliki PDF faktur wygenerowane w aplikacji są zapisywane automatycznie w folderze Dokumenty/FinArs/Invoices na urządzeniu, więc inne aplikacje, którym zezwolisz na dostęp do plików, mogą je odczytać. Możesz je w dowolnym momencie usunąć za pomocą menedżera plików.</p>
+<p>Opuszczają urządzenie tylko wtedy, gdy je wyeksportujesz, udostępnisz albo włączysz kopię na swoim koncie Google.</p>
 </section>
 <section class="card"><h2><span class="num">3.</span> Kod PIN i zabezpieczenia aplikacji</h2>
 <p>Jeżeli użytkownik korzysta z zabezpieczenia aplikacji kodem PIN, kod ten nie jest przechowywany w postaci jawnej. Na urządzeniu zapisywany jest wyłącznie jego skrót kryptograficzny (hash) wraz z losową solą, w pamięci aplikacji. Kod PIN i jego skrót nie są przesyłane na serwery administratora.</p>
@@ -389,6 +396,7 @@
 <p>Do Open Food Facts nie są przesyłane żadne inne dane z aplikacji (np. ceny, stany magazynowe, dane faktur czy kontrahentów). Jeżeli zapytanie się nie powiedzie lub produkt nie zostanie znaleziony, użytkownik może wprowadzić nazwę ręcznie. Wyszukiwanie następuje wyłącznie w reakcji na skanowanie kodu przez użytkownika.</p>
 <p>Polityka prywatności Open Food Facts: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (aktualizacje aplikacji)</strong></p><p>FinArs może pytać Google Play, czy dostępna jest nowsza wersja aplikacji (API aktualizacji w aplikacji Google Play). W tym celu nie są przesyłane żadne dane finansowe ani biznesowe z aplikacji.</p><p>Polityka prywatności Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Dysk Google (kopia na Twoim koncie)</strong></p><p>Działa tylko wtedy, gdy połączysz konto Google. Raz dziennie oraz po kliknięciu przycisku aplikacja zapisuje kopię w ukrytym folderze aplikacji na Twoim własnym Dysku Google: przychody i wydatki, paragony, rachunki z plikami PDF, klientów, magazyn, przepisy, zamówienia, zdjęcia i ustawienia. Kopia nie zawiera kodu PIN ani danych osobowych do PIT. Aplikacja prosi wyłącznie o dostęp do własnego folderu i nie widzi innych Twoich plików. My nie mamy dostępu do tej kopii. Adres e-mail wybranego konta zapisujemy tylko w telefonie. Konto możesz odłączyć, a wszystkie kopie usunąć w aplikacji. Korzystanie z informacji otrzymanych z interfejsów API Google jest zgodne z Google API Services User Data Policy, w tym z wymaganiami Limited Use.</p><p>Polityka prywatności Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Google ML Kit (odczyt paragonów)</strong></p><p>Gdy użytkownik doda zdjęcie paragonu, FinArs odczytuje z niego kwotę, datę i nazwę sklepu. Odczyt odbywa się na urządzeniu, za pomocą rozpoznawania tekstu z Usług Google Play. Zdjęcie i odczytany tekst nie są wysyłane ani do nas, ani do Google.</p><p>Aby ta funkcja działała poprawnie, biblioteka ML Kit może przesyłać do Google informacje techniczne o swoim działaniu: informacje o urządzeniu i aplikacji, identyfikator instalacji, dane o wydajności i błędach. Nie obejmuje to treści paragonów ani danych wpisanych w aplikacji.</p><p>Polityka prywatności Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Anonimowa statystyka instalacji (nasz własny licznik)</strong></p><p>Po instalacji FinArs z naszego linku aplikacja wysyła do naszego licznika tylko nazwy kroków, raz na instalację: pierwsze uruchomienie (i skąd pochodzi instalacja: z sieci społecznościowej, z naszej strony, z zaproszenia od znajomego czy z samego Google Play — Google Play przekazuje to w danych instalacji), akceptacja regulaminu, ukończenie wprowadzenia, dodanie pierwszej sprzedaży i rozpoczęcie subskrypcji. Dotychczasowi użytkownicy zgłaszają tylko raz, że zaktualizowali aplikację. Nie wysyłamy identyfikatora urządzenia, konta, dzienników IP, kwot ani żadnych danych finansowych lub biznesowych, a tych liczników nie da się powiązać z Tobą.</p>
 </section>
@@ -404,6 +412,7 @@
 <li>zdjęcia paragonów.</li>
 </ul>
 <p>Dane te pozostają lokalnie na urządzeniu użytkownika, z wyjątkiem sytuacji, gdy użytkownik samodzielnie eksportuje, udostępnia lub przesyła je poza aplikację. Jedyną informacją związaną z modułem magazynu, która opuszcza urządzenie, jest numer zeskanowanego kodu kreskowego wysyłany do Open Food Facts, zgodnie z sekcją 4.</p>
+<p>Jeśli włączysz kopię Google, jej egzemplarz zapisuje się na Twoim własnym Dysku Google.</p>
 </section>
 <section class="card"><h2><span class="num">6.</span> Podstawy prawne przetwarzania</h2>
 <p>W zakresie, w jakim FinArs przetwarza dane osobowe, dzieje się to na następujących podstawach (RODO):</p>
@@ -413,18 +422,20 @@
 <li><strong>wyszukiwanie nazwy produktu po kodzie kreskowym</strong> — art. 6 ust. 1 lit. b RODO (świadczenie funkcji wywołanej przez użytkownika);</li>
 <li><strong>kontakt z administratorem (wiadomości e-mail)</strong> — art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes w udzieleniu odpowiedzi) lub lit. b, jeżeli dotyczy umowy;</li>
 <li><strong>zapewnienie bezpieczeństwa i dochodzenie roszczeń</strong> — art. 6 ust. 1 lit. f RODO.</li>
+<li><strong>Kopia na koncie Google</strong> — art. 6 ust. 1 lit. b (funkcja włączona przez Ciebie).</li>
 </ul>
 </section>
 <section class="card"><h2><span class="num">7.</span> Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
 <p>Dostawcy usług wymienieni w sekcji 4, w szczególności Google i RevenueCat, mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych. Takie przekazanie odbywa się na podstawie mechanizmów przewidzianych w RODO, stosowanych przez tych dostawców, na przykład decyzji Komisji Europejskiej o odpowiednim stopniu ochrony lub standardowych klauzul umownych. Szczegóły znajdują się w politykach prywatności poszczególnych dostawców.</p>
 <p>FinArs nie przekazuje poza EOG lokalnie przechowywanych danych finansowych i biznesowych użytkownika.</p>
+<p>Jeśli włączysz kopię Google, przechowuje ją Google na Twoim koncie, na własnych zasadach.</p>
 </section>
 <section class="card"><h2><span class="num">8.</span> Uprawnienia aplikacji</h2>
 <p>FinArs może korzystać z następujących uprawnień urządzenia:</p>
-<p><strong>Aparat</strong> — może być wykorzystywany do skanowania kodów kreskowych produktów oraz wykonywania zdjęć paragonów. Tekst paragonu jest odczytywany na urządzeniu.</p>
+<p><strong>Aparat</strong> — może być wykorzystywany do skanowania kodów kreskowych produktów oraz wykonywania zdjęć paragonów i towarów. Tekst paragonu jest odczytywany na urządzeniu.</p>
 <p><strong>Powiadomienia</strong> — mogą być wykorzystywane do przypominania o terminach płatności faktur, limitach oraz innych zdarzeniach związanych z funkcjonowaniem aplikacji.</p>
 <p><strong>Dostęp do pamięci / plików</strong> — na urządzeniach i wersjach systemu, które tego wymagają, dostęp do plików może być wykorzystywany do zapisywania, odczytywania lub eksportowania kopii zapasowych, raportów oraz innych plików utworzonych przez użytkownika.</p>
-<p><strong>Dostęp do Internetu</strong> — połączenie z Internetem jest wykorzystywane wyłącznie przez funkcje wymagające komunikacji z usługami zewnętrznymi: obsługę subskrypcji, reklamy oraz wyszukiwanie nazw produktów po kodzie kreskowym (Open Food Facts), sprawdzanie aktualizacji i anonimową statystykę oraz pobranie modułu rozpoznawania tekstu i jego diagnostykę techniczną (Google ML Kit).</p>
+<p><strong>Dostęp do Internetu</strong> — połączenie z Internetem jest wykorzystywane wyłącznie przez funkcje wymagające komunikacji z usługami zewnętrznymi: obsługę subskrypcji, reklamy oraz wyszukiwanie nazw produktów po kodzie kreskowym (Open Food Facts), sprawdzanie aktualizacji i anonimową statystykę oraz pobranie modułu rozpoznawania tekstu i jego diagnostykę techniczną (Google ML Kit). Połączenie służy też do kopii na koncie Google użytkownika, jeśli ją włączy.</p>
 <p>FinArs nie wykorzystuje połączenia z Internetem do przesyłania lokalnej bazy danych finansowych użytkownika na serwer administratora.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Przechowywanie i usuwanie danych</h2>
@@ -432,6 +443,7 @@
 <p>Użytkownik może zarządzać lokalnymi danymi z poziomu aplikacji, w tym usuwać dane zgodnie z dostępnymi funkcjami FinArs.</p>
 <p>Wiadomości przesłane na adres e-mail administratora są przechowywane przez czas niezbędny do obsługi zgłoszenia oraz, w razie potrzeby, przez okres umożliwiający dochodzenie lub obronę przed roszczeniami.</p>
 <p>Dane przetwarzane przez zewnętrznych dostawców, takich jak Google, RevenueCat lub Open Food Facts, podlegają zasadom przechowywania i usuwania określonym przez tych dostawców oraz obowiązującym przepisom prawa.</p>
+<p>Kopie na Dysku Google zostają tam, dopóki ich nie usuniesz: w aplikacji (Odłącz konto -> Odłącz i usuń kopie) albo w ustawieniach Dysku Google, na liście połączonych aplikacji. Wyczyszczenie danych w telefonie ich nie usuwa.</p>
 </section>
 <section class="card"><h2><span class="num">10.</span> Prawa użytkownika</h2>
 <p>W zakresie, w jakim przepisy RODO mają zastosowanie do przetwarzania danych osobowych użytkownika, użytkownikowi mogą przysługiwać w szczególności prawa do:</p>
@@ -488,6 +500,7 @@
 <p>Администратор не ведёт собственной облачной базы данных, содержащей перечисленную выше информацию.</p>
 <p>Если пользователь самостоятельно экспортирует данные или создаёт их резервную копию, файл сохраняется в месте на устройстве, выбранном пользователем, или в месте, которое пользователь сам выберет при передаче или сохранении файла. Приложение не использует автоматическое резервное копирование Android для своих данных.</p>
 <p>PDF-файлы счетов, созданные в приложении, автоматически сохраняются в папке Documents/FinArs/Invoices на устройстве, поэтому другие приложения, которым вы разрешите доступ к файлам, могут их прочитать. Вы можете удалить их в любой момент с помощью файлового менеджера.</p>
+<p>Они покидают устройство, только если вы их экспортируете, передаёте или включаете копию в своём аккаунте Google.</p>
 </section>
 <section class="card"><h2><span class="num">3.</span> PIN-код и защита приложения</h2>
 <p>Если пользователь защищает приложение PIN-кодом, этот код не хранится в открытом виде. В памяти приложения на устройстве сохраняется только его криптографический хеш вместе со случайной солью. PIN-код и его хеш не передаются на серверы администратора.</p>
@@ -513,6 +526,7 @@
 <p>В Open Food Facts не передаются никакие другие данные из приложения (например, цены, складские остатки, данные счетов-фактур или контрагентов). Если запрос не удался или товар не найден, пользователь может ввести название вручную. Поиск выполняется только в ответ на сканирование кода пользователем.</p>
 <p>Политика конфиденциальности Open Food Facts: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (обновления приложения)</strong></p><p>FinArs может запрашивать у Google Play, доступна ли новая версия приложения (API обновлений внутри приложения Google Play). Для этого никакие финансовые и бизнес-данные из приложения не передаются.</p><p>Политика конфиденциальности Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Google Диск (копия в вашем аккаунте)</strong></p><p>Работает, только если вы подключите аккаунт Google. Раз в день и по нажатию кнопки приложение сохраняет копию в скрытую папку приложения на вашем собственном Google Диске: доходы и расходы, чеки, rachunki с файлами PDF, клиентов, склад, рецепты, заказы, фото и настройки. PIN-код и личные данные для PIT в копию не входят. Приложение просит доступ только к своей папке и не видит другие ваши файлы. У нас нет доступа к этой копии. Адрес e-mail выбранного аккаунта хранится только в телефоне. Отключить аккаунт и удалить все копии можно в приложении. Использование информации, полученной через API Google, соответствует Google API Services User Data Policy, включая требования Limited Use.</p><p>Политика конфиденциальности Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Google ML Kit (чтение чеков)</strong></p><p>Когда пользователь добавляет фото чека, FinArs читает с него сумму, дату и название магазина. Чтение происходит на устройстве, с помощью распознавания текста из Сервисов Google Play. Фото и распознанный текст не отправляются ни нам, ни Google.</p><p>Чтобы эта функция работала исправно, библиотека ML Kit может отправлять Google технические сведения о своей работе: сведения об устройстве и приложении, идентификатор установки, данные о быстродействии и ошибках. Содержимое чеков и данные, введённые в приложении, в них не входят.</p><p>Политика конфиденциальности Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Анонимная статистика установок (наш собственный счётчик)</strong></p><p>После установки FinArs по нашей ссылке приложение сообщает нашему счётчику только названия шагов, один раз на установку: первый запуск (и откуда пришла установка: из соцсети, с нашего сайта, по приглашению друга или из самого Google Play — Google Play передаёт это в данных установки), принятие условий, прохождение знакомства, добавление первой продажи и оформление подписки. Прежние пользователи один раз сообщают только, что обновили приложение. Идентификатор устройства, аккаунт, журналы IP, суммы, финансовые и бизнес-данные не отправляются, и связать эти счётчики с вами нельзя.</p>
 </section>
@@ -528,6 +542,7 @@
 <li>фотографии чеков.</li>
 </ul>
 <p>Эти данные остаются локально на устройстве пользователя, за исключением случаев, когда пользователь самостоятельно экспортирует, передаёт или отправляет их за пределы приложения. Единственная информация, связанная с модулем склада, которая покидает устройство, — это номер отсканированного штрихкода, отправляемый в Open Food Facts, как описано в разделе 4.</p>
+<p>Если вы включите копию Google, она сохраняется на вашем собственном Google Диске.</p>
 </section>
 <section class="card"><h2><span class="num">6.</span> Правовые основания обработки</h2>
 <p>В той мере, в какой FinArs обрабатывает персональные данные, это происходит на следующих основаниях (GDPR):</p>
@@ -537,18 +552,20 @@
 <li><strong>поиск названия товара по штрихкоду</strong> — ст. 6 п. 1 подп. b GDPR (предоставление функции, запрошенной пользователем);</li>
 <li><strong>связь с администратором (сообщения по электронной почте)</strong> — ст. 6 п. 1 подп. f GDPR (законный интерес в ответе на обращение) или подп. b, если обращение касается договора;</li>
 <li><strong>обеспечение безопасности и установление или защита правовых требований</strong> — ст. 6 п. 1 подп. f GDPR.</li>
+<li><strong>Копия в аккаунте Google</strong> — ст. 6 п. 1 б (функция, которую вы включаете сами).</li>
 </ul>
 </section>
 <section class="card"><h2><span class="num">7.</span> Передача данных за пределы Европейской экономической зоны</h2>
 <p>Поставщики услуг, указанные в разделе 4, в частности Google и RevenueCat, могут обрабатывать данные за пределами Европейской экономической зоны, в том числе в Соединённых Штатах. Такая передача осуществляется на основании механизмов, предусмотренных GDPR и применяемых этими поставщиками, например решения Европейской комиссии об адекватном уровне защиты или стандартных договорных положений. Подробности содержатся в политиках конфиденциальности отдельных поставщиков.</p>
 <p>FinArs не передаёт за пределы ЕЭЗ локально хранящиеся финансовые и бизнес-данные пользователя.</p>
+<p>Если вы включите копию Google, её хранит Google в вашем аккаунте по своим правилам.</p>
 </section>
 <section class="card"><h2><span class="num">8.</span> Разрешения приложения</h2>
 <p>FinArs может использовать следующие разрешения устройства:</p>
-<p><strong>Камера</strong> — может использоваться для сканирования штрихкодов товаров и фотографирования чеков. Текст чека читается на устройстве.</p>
+<p><strong>Камера</strong> — может использоваться для сканирования штрихкодов товаров и фотографирования чеков и товаров. Текст чека читается на устройстве.</p>
 <p><strong>Уведомления</strong> — могут использоваться для напоминаний о сроках оплаты счетов-фактур, лимитах и других событиях, связанных с работой приложения.</p>
 <p><strong>Доступ к памяти / файлам</strong> — на устройствах и версиях системы, где это требуется, доступ к файлам может использоваться для сохранения, чтения или экспорта резервных копий, отчётов и других файлов, созданных пользователем.</p>
-<p><strong>Доступ в интернет</strong> — подключение к интернету используется только функциями, которым нужна связь с внешними сервисами: обслуживание подписок, реклама и поиск названий товаров по штрихкоду (Open Food Facts), проверка обновлений и анонимная статистика, а также загрузка модуля распознавания текста и его техническая диагностика (Google ML Kit).</p>
+<p><strong>Доступ в интернет</strong> — подключение к интернету используется только функциями, которым нужна связь с внешними сервисами: обслуживание подписок, реклама и поиск названий товаров по штрихкоду (Open Food Facts), проверка обновлений и анонимная статистика, а также загрузка модуля распознавания текста и его техническая диагностика (Google ML Kit). Соединение также используется для копии в аккаунте Google пользователя, если он её включит.</p>
 <p>FinArs не использует подключение к интернету для передачи локальной финансовой базы данных пользователя на сервер администратора.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Хранение и удаление данных</h2>
@@ -556,6 +573,7 @@
 <p>Пользователь может управлять локальными данными из приложения, в том числе удалять данные с помощью доступных функций FinArs.</p>
 <p>Сообщения, отправленные на адрес электронной почты администратора, хранятся в течение времени, необходимого для обработки обращения, а при необходимости — в течение срока, позволяющего установить или защитить правовые требования.</p>
 <p>Данные, обрабатываемые внешними поставщиками, такими как Google, RevenueCat или Open Food Facts, подчиняются правилам хранения и удаления, установленным этими поставщиками, и действующему законодательству.</p>
+<p>Копии на Google Диске остаются там, пока вы их не удалите: в приложении (Отключить аккаунт -> Отключить и удалить копии) или в настройках Google Диска, в списке подключённых приложений. Очистка данных в телефоне их не удаляет.</p>
 </section>
 <section class="card"><h2><span class="num">10.</span> Права пользователя</h2>
 <p>В той мере, в какой к обработке персональных данных пользователя применяется GDPR, пользователю могут принадлежать, в частности, права на:</p>
@@ -612,6 +630,7 @@
 <p>Адміністратор не веде власної хмарної бази даних, що містить наведену вище інформацію.</p>
 <p>Якщо користувач самостійно експортує дані або створює їхню резервну копію, файл зберігається в місці на пристрої, обраному користувачем, або в місці, яке користувач сам обере під час передавання чи збереження файлу. Застосунок не використовує автоматичне резервне копіювання Android для своїх даних.</p>
 <p>PDF-файли рахунків, створені в застосунку, автоматично зберігаються в папці Documents/FinArs/Invoices на пристрої, тож інші застосунки, яким ви дозволите доступ до файлів, можуть їх прочитати. Ви можете видалити їх будь-коли за допомогою файлового менеджера.</p>
+<p>Вони залишають пристрій, лише якщо ви їх експортуєте, передаєте або вмикаєте копію у своєму акаунті Google.</p>
 </section>
 <section class="card"><h2><span class="num">3.</span> PIN-код і захист застосунку</h2>
 <p>Якщо користувач захищає застосунок PIN-кодом, цей код не зберігається у відкритому вигляді. У пам’яті застосунку на пристрої зберігається лише його криптографічний хеш разом із випадковою сіллю. PIN-код і його хеш не передаються на сервери адміністратора.</p>
@@ -637,6 +656,7 @@
 <p>До Open Food Facts не передаються жодні інші дані із застосунку (наприклад, ціни, складські залишки, дані рахунків-фактур чи контрагентів). Якщо запит не вдався або товар не знайдено, користувач може ввести назву вручну. Пошук виконується лише у відповідь на сканування коду користувачем.</p>
 <p>Політика конфіденційності Open Food Facts: <a href="https://world.openfoodfacts.org/privacy" rel="noopener" target="_blank">https://world.openfoodfacts.org/privacy</a></p>
 <p><strong>Google Play (оновлення застосунку)</strong></p><p>FinArs може запитувати в Google Play, чи доступна нова версія застосунку (API оновлень усередині застосунку Google Play). Для цього жодні фінансові та бізнес-дані із застосунку не передаються.</p><p>Політика конфіденційності Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+<p><strong>Google Диск (копія у вашому акаунті)</strong></p><p>Працює, лише якщо ви підключите акаунт Google. Раз на день і після натискання кнопки застосунок зберігає копію в приховану папку застосунку на вашому власному Google Диску: доходи й витрати, чеки, rachunki з файлами PDF, клієнтів, склад, рецепти, замовлення, фото й налаштування. PIN-код і особисті дані для PIT до копії не входять. Застосунок просить доступ лише до своєї папки й не бачить інших ваших файлів. Ми не маємо доступу до цієї копії. Адреса e-mail вибраного акаунта зберігається лише в телефоні. Від’єднати акаунт і видалити всі копії можна в застосунку. Використання інформації, отриманої через API Google, відповідає Google API Services User Data Policy, зокрема вимогам Limited Use.</p><p>Політика конфіденційності Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Google ML Kit (читання чеків)</strong></p><p>Коли користувач додає фото чека, FinArs читає з нього суму, дату й назву магазину. Читання відбувається на пристрої, за допомогою розпізнавання тексту з Сервісів Google Play. Фото й розпізнаний текст не надсилаються ні нам, ні Google.</p><p>Щоб ця функція працювала справно, бібліотека ML Kit може надсилати Google технічні відомості про свою роботу: відомості про пристрій і застосунок, ідентифікатор установлення, дані про швидкодію та помилки. Вміст чеків і дані, введені в застосунку, до них не входять.</p><p>Політика конфіденційності Google: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 <p><strong>Анонімна статистика встановлень (наш власний лічильник)</strong></p><p>Після встановлення FinArs за нашим посиланням застосунок повідомляє нашому лічильнику лише назви кроків, один раз на встановлення: перший запуск (і звідки прийшло встановлення: із соцмережі, з нашого сайту, за запрошенням друга чи з самого Google Play — Google Play передає це в даних встановлення), прийняття умов, проходження знайомства, додавання першого продажу та оформлення підписки. Попередні користувачі один раз повідомляють лише, що оновили застосунок. Ідентифікатор пристрою, обліковий запис, журнали IP, суми, фінансові та бізнес-дані не надсилаються, і пов’язати ці лічильники з вами неможливо.</p>
 </section>
@@ -652,6 +672,7 @@
 <li>фотографії чеків.</li>
 </ul>
 <p>Ці дані залишаються локально на пристрої користувача, за винятком випадків, коли користувач самостійно експортує, передає або надсилає їх за межі застосунку. Єдина інформація, пов’язана з модулем складу, яка залишає пристрій, — це номер відсканованого штрихкоду, що надсилається до Open Food Facts, як описано в розділі 4.</p>
+<p>Якщо ви ввімкнете копію Google, вона зберігається на вашому власному Google Диску.</p>
 </section>
 <section class="card"><h2><span class="num">6.</span> Правові підстави обробки</h2>
 <p>Тією мірою, якою FinArs обробляє персональні дані, це відбувається на таких підставах (GDPR):</p>
@@ -661,18 +682,20 @@
 <li><strong>пошук назви товару за штрихкодом</strong> — ст. 6 ч. 1 п. b GDPR (надання функції, яку запросив користувач);</li>
 <li><strong>зв’язок з адміністратором (повідомлення електронною поштою)</strong> — ст. 6 ч. 1 п. f GDPR (законний інтерес у відповіді на звернення) або п. b, якщо звернення стосується договору;</li>
 <li><strong>забезпечення безпеки та встановлення чи захист правових вимог</strong> — ст. 6 ч. 1 п. f GDPR.</li>
+<li><strong>Копія в акаунті Google</strong> — ст. 6 п. 1 b (функція, яку ви вмикаєте самі).</li>
 </ul>
 </section>
 <section class="card"><h2><span class="num">7.</span> Передавання даних за межі Європейської економічної зони</h2>
 <p>Постачальники послуг, зазначені в розділі 4, зокрема Google і RevenueCat, можуть обробляти дані за межами Європейської економічної зони, зокрема в Сполучених Штатах. Таке передавання здійснюється на підставі механізмів, передбачених GDPR і застосовуваних цими постачальниками, наприклад рішення Європейської комісії про належний рівень захисту або стандартних договірних положень. Подробиці містяться в політиках конфіденційності окремих постачальників.</p>
 <p>FinArs не передає за межі ЄЕЗ локально збережені фінансові та бізнес-дані користувача.</p>
+<p>Якщо ви ввімкнете копію Google, її зберігає Google у вашому акаунті за своїми правилами.</p>
 </section>
 <section class="card"><h2><span class="num">8.</span> Дозволи застосунку</h2>
 <p>FinArs може використовувати такі дозволи пристрою:</p>
-<p><strong>Камера</strong> — може використовуватися для сканування штрихкодів товарів і фотографування чеків. Текст чека читається на пристрої.</p>
+<p><strong>Камера</strong> — може використовуватися для сканування штрихкодів товарів і фотографування чеків і товарів. Текст чека читається на пристрої.</p>
 <p><strong>Сповіщення</strong> — можуть використовуватися для нагадувань про строки оплати рахунків-фактур, ліміти та інші події, пов’язані з роботою застосунку.</p>
 <p><strong>Доступ до пам’яті / файлів</strong> — на пристроях і версіях системи, де це потрібно, доступ до файлів може використовуватися для збереження, читання або експорту резервних копій, звітів та інших файлів, створених користувачем.</p>
-<p><strong>Доступ до інтернету</strong> — з’єднання з інтернетом використовується лише функціями, яким потрібен зв’язок із зовнішніми сервісами: обслуговування підписок, реклама та пошук назв товарів за штрихкодом (Open Food Facts), перевірка оновлень і анонімна статистика, а також завантаження модуля розпізнавання тексту та його технічна діагностика (Google ML Kit).</p>
+<p><strong>Доступ до інтернету</strong> — з’єднання з інтернетом використовується лише функціями, яким потрібен зв’язок із зовнішніми сервісами: обслуговування підписок, реклама та пошук назв товарів за штрихкодом (Open Food Facts), перевірка оновлень і анонімна статистика, а також завантаження модуля розпізнавання тексту та його технічна діагностика (Google ML Kit). З’єднання також використовується для копії в акаунті Google користувача, якщо він її ввімкне.</p>
 <p>FinArs не використовує з’єднання з інтернетом для передавання локальної фінансової бази даних користувача на сервер адміністратора.</p>
 </section>
 <section class="card"><h2><span class="num">9.</span> Зберігання та видалення даних</h2>
@@ -680,6 +703,7 @@
 <p>Користувач може керувати локальними даними із застосунку, зокрема видаляти дані за допомогою доступних функцій FinArs.</p>
 <p>Повідомлення, надіслані на адресу електронної пошти адміністратора, зберігаються протягом часу, необхідного для опрацювання звернення, а за потреби — протягом строку, що дозволяє встановити або захистити правові вимоги.</p>
 <p>Дані, які обробляють зовнішні постачальники, як-от Google, RevenueCat або Open Food Facts, підпадають під правила зберігання та видалення, встановлені цими постачальниками, і чинне законодавство.</p>
+<p>Копії на Google Диску залишаються там, доки ви їх не видалите: у застосунку (Від’єднати акаунт -> Від’єднати й видалити копії) або в налаштуваннях Google Диска, у списку під’єднаних застосунків. Очищення даних у телефоні їх не видаляє.</p>
 </section>
 <section class="card"><h2><span class="num">10.</span> Права користувача</h2>
 <p>Тією мірою, якою до обробки персональних даних користувача застосовується GDPR, користувач може мати, зокрема, право на:</p>
