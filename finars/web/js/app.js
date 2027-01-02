@@ -127,7 +127,7 @@ const installed = () => matchMedia('(display-mode: standalone)').matches || navi
 const inFrame = () => { try { return self !== top } catch { return true } }
 /** Открыто внутри Instagram, TikTok, Facebook: у них своя память, записи там легко потерять. */
 const inApp = () => /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Line\//i.test(navigator.userAgent)
-const inAppCard = () => (inApp() ? `<section class="card alert full"><h2 class="t">${t('w_inapp_title')}</h2><p class="small" style="margin-top:4px">${t(isPhone() ? 'w_inapp_ios' : 'w_inapp_android')}</p></section>` : '')
+const inAppCard = () => (inApp() ? `<section class="card alert full"><h2 class="t">${t('w_inapp_title')}</h2><p class="small" style="margin-top:4px">${t(isPhone() ? 'w_inapp_ios' : 'w_inapp_android')}</p><button class="btn" style="margin-top:12px" data-do="copy-link">${t('w_copy_link')}</button></section>` : '')
 const installCard = () => (isPhone() && !installed() && !inFrame() && !inApp() ? `<section class="card row full"><span class="badge">${icon('add')}</span><div class="grow"><h2 class="t">${t('w_install_title')}</h2><p class="dim small">${t('w_install_ios')}</p></div></section>` : '')
 const copyState = () => (data.web.lastBackup ? t('w_copy_last', dmy(data.web.lastBackup)) : t('w_copy_never'))
 
@@ -428,6 +428,11 @@ async function saveBill(form) {
 }
 
 const act = {
+  /** Из окна Instagram или TikTok: адрес в буфер, чтобы вставить его в Safari. Не вышло — показываем сам адрес. */
+  async 'copy-link'() {
+    const url = location.origin + location.pathname
+    try { await navigator.clipboard.writeText(url); toast(t('w_link_copied')) } catch { toast(url) }
+  },
   closeSheet, add: () => entryForm(null),
   entry: b => {
     const e = T().entries.find(v => v.id === +b.dataset.id)
@@ -571,5 +576,6 @@ try { data = await loadData() ?? emptyData() } catch (e) { console.error(e); set
 render(true)
 startMesh($('#mesh'))
 if (installed()) step('home') // на iPhone у иконки своя память, поэтому «открыл» там второй раз не считаем
+else if (inApp()) step('inapp') // окно внутри соцсети: настоящим открытием считаем только браузер
 else { step('open'); if (isPhone()) step('ios') }
 if ('serviceWorker' in navigator && !inFrame() && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {})

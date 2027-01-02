@@ -274,7 +274,9 @@ export default {
   "w_nothing": "Nic nie znaleziono.",
   "w_inapp_title": "Otwórz w przeglądarce, zanim zaczniesz",
   "w_inapp_ios": "To okno należy do innej aplikacji i wpisy mogą z niego zniknąć. Dotknij menu „•••” i wybierz otwarcie w Safari.",
-  "w_inapp_android": "To okno należy do innej aplikacji i wpisy mogą z niego zniknąć. Dotknij menu „⋮” i wybierz otwarcie w przeglądarce."
+  "w_inapp_android": "To okno należy do innej aplikacji i wpisy mogą z niego zniknąć. Dotknij menu „⋮” i wybierz otwarcie w przeglądarce.",
+  "w_copy_link": "Skopiuj link",
+  "w_link_copied": "Link skopiowany. Wklej go w przeglądarce."
  },
  "en": {
   "save": "Save",
@@ -523,7 +525,9 @@ export default {
   "w_nothing": "Nothing found.",
   "w_inapp_title": "Open in your browser before you start",
   "w_inapp_ios": "This window belongs to another app, and your entries may disappear from it. Tap the “•••” menu and choose to open in Safari.",
-  "w_inapp_android": "This window belongs to another app, and your entries may disappear from it. Tap the “⋮” menu and choose to open in your browser."
+  "w_inapp_android": "This window belongs to another app, and your entries may disappear from it. Tap the “⋮” menu and choose to open in your browser.",
+  "w_copy_link": "Copy link",
+  "w_link_copied": "Link copied. Paste it in your browser."
  },
  "ru": {
   "save": "Сохранить",
@@ -772,7 +776,9 @@ export default {
   "w_nothing": "Ничего не найдено.",
   "w_inapp_title": "Откройте в браузере, прежде чем начать",
   "w_inapp_ios": "Это окно другого приложения, записи в нём могут пропасть. Нажмите меню «•••» и выберите открытие в Safari.",
-  "w_inapp_android": "Это окно другого приложения, записи в нём могут пропасть. Нажмите меню «⋮» и выберите открытие в браузере."
+  "w_inapp_android": "Это окно другого приложения, записи в нём могут пропасть. Нажмите меню «⋮» и выберите открытие в браузере.",
+  "w_copy_link": "Скопировать ссылку",
+  "w_link_copied": "Ссылка скопирована. Вставьте её в браузере."
  },
  "uk": {
   "save": "Зберегти",
@@ -1021,6 +1027,8 @@ export default {
   "w_nothing": "Нічого не знайдено.",
   "w_inapp_title": "Відкрийте в браузері, перш ніж почати",
   "w_inapp_ios": "Це вікно іншого застосунку, записи в ньому можуть зникнути. Натисніть меню «•••» і виберіть відкриття в Safari.",
-  "w_inapp_android": "Це вікно іншого застосунку, записи в ньому можуть зникнути. Натисніть меню «⋮» і виберіть відкриття в браузері."
+  "w_inapp_android": "Це вікно іншого застосунку, записи в ньому можуть зникнути. Натисніть меню «⋮» і виберіть відкриття в браузері.",
+  "w_copy_link": "Скопіювати посилання",
+  "w_link_copied": "Посилання скопійовано. Вставте його в браузері."
  }
 }
