@@ -15,42 +15,49 @@ const date = ms => { const d = new Date(ms); return `${p2(d.getDate())}.${p2(d.g
 const zl = v => { const a = Math.abs(Math.round(v * 100) / 100).toFixed(2).split('.'); return (v < 0 ? '-' : '') + a[0].replace(/\B(?=(\d{3})+$)/g, ' ') + ',' + a[1] + ' zł' }
 export const billNumber = b => { const d = new Date(b.issueDateMillis); return `${b.invoiceNumber}/${p2(d.getMonth() + 1)}/${d.getFullYear()}` }
 export const billFileName = b => { const d = new Date(b.issueDateMillis); return `Rachunek_${b.invoiceNumber}_${d.getFullYear()}_${p2(d.getMonth() + 1)}_${p2(d.getDate())}.pdf` }
+export const fixFileName = c => { const d = new Date(c.issueDateMillis); return `KorektaRachunku_${c.correctionNumber}_${d.getFullYear()}_${p2(d.getMonth() + 1)}_${p2(d.getDate())}.pdf` }
 const PAID = { CASH: 'payment_paid_cash', TRANSFER: 'payment_paid_transfer', BLIK: 'payment_paid_blik' }
 const METHOD = { CASH: 'payment_method_cash', TRANSFER: 'payment_method_transfer', BLIK: 'payment_method_blik' }
 const ROWS_COMPACT = 5
 
-/** @param t польские тексты, img — адреса картинок */
-export function billHtml(template, { bill, items, seller, t, img }) {
+/** @param t польские тексты, img — адреса картинок, correction — запись корректы и changed: Map(номер позиции → новая сумма) */
+export function billHtml(template, { bill, items, seller, t, img, correction: fix }) {
   const old = (bill.pdfFileName || '').startsWith('Faktura_') // выдан под старым названием — название не меняем
   const rows = items.length ? items : [{ name: bill.serviceName, quantity: 1, unitPrice: bill.amount }]
   const total = rows.reduce((s, r) => s + r.quantity * r.unitPrice, 0)
-  const title = `${t(old ? 'invoice_pdf_faktura' : 'invoice_pdf_rachunek')} ${billNumber(bill)}`
+  const title = fix ? `${t(old ? 'correction_pdf_title' : 'bill_correction_title')} ${billNumber({ invoiceNumber: fix.correctionNumber, issueDateMillis: fix.issueDateMillis })}` : `${t(old ? 'invoice_pdf_faktura' : 'invoice_pdf_rachunek')} ${billNumber(bill)}`
+  const of = `${t(old ? 'correction_pdf_to_invoice' : 'bill_correction_to')} ${billNumber(bill)}`
   const line = s => (s ? `<div class="party-line">${esc(s)}</div>` : '')
   const address = (street, code, city) => [street, [code, city].filter(Boolean).join(' ')].filter(Boolean).join(', ')
   const info = (icon, s) => `<div class="info-line"><span class="info-icon">${icon ?? ''}</span><span class="info-text">${esc(s)}</span></div>`
   const paid = bill.status === 'PAID'
-  const table = `<div class="table-with-total"><table class="items"><thead><tr>
+  const tableOf = rows => `<table class="items"><thead><tr>
     <th class="col-lp">${esc(t('invoice_pdf_table_lp'))}</th><th class="col-name">${esc(t('invoice_pdf_table_name'))}</th>
     <th class="col-unit">${esc(t('invoice_pdf_table_unit'))}</th><th class="col-qty num">${esc(t('invoice_pdf_table_qty'))}</th>
     <th class="col-price num">${esc(t('invoice_pdf_table_price'))}</th><th class="col-total num">${esc(t('bill_table_value'))}</th></tr></thead><tbody>
     ${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${esc(t('invoice_pdf_unit_piece'))}</td><td class="num">${esc(r.quantity)}</td><td class="num">${zl(r.unitPrice)}</td><td class="num">${zl(r.quantity * r.unitPrice)}</td></tr>`).join('')}
-    </tbody></table><div class="sum-row"><div class="sum-label-wrap">${esc(t('invoice_pdf_sum_label'))} DO ZAPŁATY</div><div class="sum-amount">${zl(total)}</div></div></div>`
+    </tbody></table>`
+  const table = `<div class="table-with-total">${tableOf(rows)}<div class="sum-row"><div class="sum-label-wrap">${esc(t('invoice_pdf_sum_label'))} DO ZAPŁATY</div><div class="sum-amount">${zl(total)}</div></div></div>`
+  const same = fix && !items.length ? [{ name: of, quantity: 1, unitPrice: fix.originalAmount }] : rows, scale = fix && fix.originalAmount ? fix.correctedAmount / fix.originalAmount : 1
+  const after = fix && same.map((r, i) => ({ ...r, unitPrice: fix.changed.size ? (fix.changed.has(i) ? fix.changed.get(i) / (r.quantity || 1) : r.unitPrice) : r.unitPrice * scale }))
+  const framed = (k, rows) => `<div class="table-title">${esc(t(k))}</div><div class="table-frame">${tableOf(rows)}</div>`
+  const chip = (k, v, c = '', sign = '') => `<div class="delta-chip ${c}">${esc(t(k))}<b>${sign}${zl(v)}</b></div>`
   const fill = {
-    DOC_TITLE: esc(title), SUBTITLE_LINE_HTML: '', BRAND_NAME_HTML: '', CORRECTION_BLOCK_HTML: '', PAGE_FILLER_BG_STYLE: '',
-    DOC_DATES_HTML: `<div>${t('invoice_pdf_issue_date')}: ${date(bill.issueDateMillis)}</div><div>${t('invoice_pdf_sale_date')}: ${date(bill.serviceDateMillis)}</div>`,
+    DOC_TITLE: esc(title), SUBTITLE_LINE_HTML: fix ? `<div class="doc-subtitle">${esc(of)}</div>` : '', BRAND_NAME_HTML: '', CORRECTION_BLOCK_HTML: fix ? `<div class="reason-block"><div class="reason-title">${esc(t('correction_pdf_reason_label'))}</div><div class="reason-text">${esc(fix.reason)}</div></div><div class="delta-block">${chip('correction_pdf_before_label', fix.originalAmount)}${chip('correction_pdf_after_label', fix.correctedAmount)}${chip('correction_pdf_delta_label', fix.deltaAmount, fix.deltaAmount >= 0 ? 'positive' : 'negative', fix.deltaAmount >= 0 ? '+' : '')}</div>` : '', PAGE_FILLER_BG_STYLE: '',
+    DOC_DATES_HTML: fix ? `<b>${t('invoice_pdf_issue_date')}:</b> ${date(fix.issueDateMillis)}` : `<div>${t('invoice_pdf_issue_date')}: ${date(bill.issueDateMillis)}</div><div>${t('invoice_pdf_sale_date')}: ${date(bill.serviceDateMillis)}</div>`,
     LOGO_IMG_TAG: `<img class="logo" src="${esc(img.logo)}">`, QR_IMG_TAG: `<img class="qr" src="${esc(img.qr)}">`,
     WAVE_TOP_IMG: `<img class="waves-top" src="${esc(img.top)}">`, WAVE_BOTTOM_LEFT_IMG: `<img class="waves-bottom-left" src="${esc(img.left)}">`, WAVE_BOTTOM_RIGHT_IMG: `<img class="waves-bottom-right" src="${esc(img.right)}">`,
-    USER_ICON_SVG: ICON.user, ITEMS_TABLES_HTML: table, PAGE_COMPACT_CLASS: rows.length <= ROWS_COMPACT ? 'compact' : '',
+    USER_ICON_SVG: ICON.user, ITEMS_TABLES_HTML: fix ? framed('correction_pdf_before_table_title', same) + framed('correction_pdf_after_table_title', after) : table, PAGE_COMPACT_CLASS: rows.length <= ROWS_COMPACT ? 'compact' : '',
     SELLER_BODY_HTML: (seller.name ? `<div class="party-name">${esc(seller.name)}</div>` : '') + line(address(seller.street, seller.postalCode, seller.city)) +
       line(seller.nip && `${t('invoice_pdf_nip')}: ${seller.nip}`) + line(seller.bankAccount && `${t('invoice_pdf_bank_account')}: ${seller.bankAccount}`) +
       `<div class="party-note">${esc(t('invoice_pdf_seller_nierejestrowana_note'))}</div>`,
     BUYER_BODY_HTML: `<div class="party-name">${esc(bill.buyerName)}</div>` + line(address(bill.buyerStreet, bill.buyerPostalCode, bill.buyerCity)) +
       line(bill.buyerNip && `${t('invoice_pdf_nip')}: ${bill.buyerNip}`) + `<div class="party-note">${esc(t('invoice_pdf_buyer_private'))}</div>`,
-    PAYMENT_INFO_LINES_HTML: (bill.isReceipt ? `<div style="color:#1230A8;font-weight:700;font-size:8.5pt;margin-bottom:3mm;">&#9679; ${esc(t(old ? 'invoice_pdf_receipt_label' : 'bill_pdf_receipt_label'))}</div>` : '') +
+    PAYMENT_INFO_LINES_HTML: fix ? '' : (bill.isReceipt ? `<div style="color:#1230A8;font-weight:700;font-size:8.5pt;margin-bottom:3mm;">&#9679; ${esc(t(old ? 'invoice_pdf_receipt_label' : 'bill_pdf_receipt_label'))}</div>` : '') +
       (paid ? info(ICON.calendar, `${t('invoice_pdf_payment_date')}: ${date(bill.paymentDateMillis)}`) + info(null, t(PAID[bill.paymentMethod] ?? PAID.CASH))
         : info(ICON.calendar, `${t('invoice_due_date_label')}: ${date(bill.dueDateMillis ?? bill.paymentDateMillis)}`) + info(null, `${t('payment_method_label')}: ${t(METHOD[bill.paymentMethod] ?? METHOD.CASH)}`)),
     LEGAL_VAT_BLOCK_HTML: `<div class="info-line"><span class="info-icon">${ICON.percent}</span><span class="info-text"><div class="legal-title">${esc(t('invoice_pdf_legal_basis_title'))}</div><div class="legal-text">${esc(t('invoice_pdf_legal_basis_text'))}</div></span></div>`,
-    STATUS_BOX_HTML: `<div class="status-box ${paid ? 'status-paid' : 'status-pending'}"><span class="status-icon">${paid ? ICON.check : ICON.clock}</span><div><div class="status-label">STATUS</div><div class="status-text">${esc(t(paid ? 'invoice_pdf_paid_stamp' : 'invoice_pdf_pending_stamp'))}</div></div></div>`,
+    STATUS_BOX_HTML: fix ? '' : `<div class="status-box ${paid ? 'status-paid' : 'status-pending'}"><span class="status-icon">${paid ? ICON.check : ICON.clock}</span><div><div class="status-label">STATUS</div><div class="status-text">${esc(t(paid ? 'invoice_pdf_paid_stamp' : 'invoice_pdf_pending_stamp'))}</div></div></div>`,
     SIGN_ISSUED_LABEL: esc(t('invoice_pdf_signature_issued_by')), SIGN_ISSUED_CAPTION: esc(t('invoice_pdf_signature_issued_by_caption')),
     SIGN_RECEIVED_LABEL: esc(t('invoice_pdf_signature_received_by')), SIGN_RECEIVED_CAPTION: esc(t('invoice_pdf_signature_received_by_caption')),
   }
@@ -103,7 +110,7 @@ function layout(sheet) {
   const $ = s => sheet.querySelector(s)
   const rows = () => [...sheet.querySelectorAll('table.items tbody tr:not(.clone)')]
   const ranges = () => {
-    const out = [...sheet.querySelectorAll('.party-box,.sum-row')].map(r)
+    const out = [...sheet.querySelectorAll('.party-box,.sum-row,.reason-block,.delta-block')].map(r)
     out.push([r($('.footer-info'))[0] - 2, r($('.footer-bottom'))[1]])
     rows().forEach((tr, i) => { const prev = tr.previousElementSibling; out.push([i === 0 ? r($('table.items'))[0] : prev?.classList.contains('clone') ? r(prev)[0] : r(tr)[0], r(tr)[1]]) })
     return out

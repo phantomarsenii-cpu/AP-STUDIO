@@ -13,7 +13,7 @@ export function startMesh(c) {
     for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const l = Math.hypot((dots[i].x - dots[j].x) * w, (dots[i].y - dots[j].y) * h); if (l < 130) { g.strokeStyle = `rgba(91,156,255,${0.35 * (1 - l / 130)})`; g.beginPath(); g.moveTo(dots[i].x * w, dots[i].y * h); g.lineTo(dots[j].x * w, dots[j].y * h); g.stroke() } }
     g.fillStyle = '#3B82F6'; for (const d of dots) { g.beginPath(); g.arc(d.x * w, d.y * h, 1.6, 0, 7); g.fill() }
   }
-  const tick = t => { if (t - last > 32) { draw(Math.min((t - last) / 1000, 0.1)); last = t } requestAnimationFrame(tick) }
+  const tick = t => { if (t - last > 32 && c.clientWidth) { draw(Math.min((t - last) / 1000, 0.1)); last = t } requestAnimationFrame(tick) }
   addEventListener('resize', size); size()
   if (!calm.matches) requestAnimationFrame(tick)
 }
