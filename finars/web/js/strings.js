@@ -233,7 +233,7 @@ export default {
   "w_restore_yes": "Wczytaj",
   "w_install_title": "Dodaj FinArs do ekranu początkowego",
   "w_install_ios": "W Safari dotknij „Udostępnij”, potem „Do ekranu początkowego”. Bez tego iPhone może usunąć dane strony, której nie otwierasz przez 7 dni.",
-  "w_trial": "Wersja próbna. Nie prowadź tu jeszcze jedynej ewidencji i często rób kopię.",
+  "w_trial": "Wersja beta. Zapisuj kopię po zmianach, bo dane są tylko w tej przeglądarce.",
   "w_storage_error": "Przeglądarka nie pozwala zapisać danych. Wyłącz tryb prywatny albo otwórz FinArs w innej przeglądarce.",
   "w_linked": "Ten wpis jest połączony z magazynem lub zamówieniem. Zmień go w FinArs na telefonie z Androidem.",
   "w_linked_bill": "Ten rachunek jest połączony z magazynem. Usuń go w FinArs na telefonie z Androidem.",
@@ -271,7 +271,10 @@ export default {
   "w_other_note": "Wpisz dochód z innych źródeł, żeby podatek był dokładny.",
   "w_discard": "Odrzucić wpisane dane?",
   "w_discard_yes": "Odrzuć",
-  "w_nothing": "Nic nie znaleziono."
+  "w_nothing": "Nic nie znaleziono.",
+  "w_inapp_title": "Otwórz w przeglądarce, zanim zaczniesz",
+  "w_inapp_ios": "To okno należy do innej aplikacji i wpisy mogą z niego zniknąć. Dotknij menu „•••” i wybierz otwarcie w Safari.",
+  "w_inapp_android": "To okno należy do innej aplikacji i wpisy mogą z niego zniknąć. Dotknij menu „⋮” i wybierz otwarcie w przeglądarce."
  },
  "en": {
   "save": "Save",
@@ -479,7 +482,7 @@ export default {
   "w_restore_yes": "Load",
   "w_install_title": "Add FinArs to your Home Screen",
   "w_install_ios": "In Safari tap Share, then Add to Home Screen. Without it, iPhone may erase the data of a site you have not opened for 7 days.",
-  "w_trial": "Trial version. Do not keep your only records here yet, and back up often.",
+  "w_trial": "Beta version. Save a backup after changes, because your data is only in this browser.",
   "w_storage_error": "The browser does not allow saving data. Turn off private mode or open FinArs in another browser.",
   "w_linked": "This entry is linked to stock or an order. Change it in FinArs on your Android phone.",
   "w_linked_bill": "This bill is linked to stock. Delete it in FinArs on your Android phone.",
@@ -517,7 +520,10 @@ export default {
   "w_other_note": "Enter income from other sources so the tax is accurate.",
   "w_discard": "Discard what you typed?",
   "w_discard_yes": "Discard",
-  "w_nothing": "Nothing found."
+  "w_nothing": "Nothing found.",
+  "w_inapp_title": "Open in your browser before you start",
+  "w_inapp_ios": "This window belongs to another app, and your entries may disappear from it. Tap the “•••” menu and choose to open in Safari.",
+  "w_inapp_android": "This window belongs to another app, and your entries may disappear from it. Tap the “⋮” menu and choose to open in your browser."
  },
  "ru": {
   "save": "Сохранить",
@@ -725,7 +731,7 @@ export default {
   "w_restore_yes": "Загрузить",
   "w_install_title": "Добавьте FinArs на экран «Домой»",
   "w_install_ios": "В Safari нажмите «Поделиться», затем «На экран „Домой“». Без этого iPhone может стереть данные сайта, который вы не открывали 7 дней.",
-  "w_trial": "Пробная версия. Пока не ведите здесь единственный учёт и чаще делайте копию.",
+  "w_trial": "Бета-версия. Сохраняйте копию после изменений: данные есть только в этом браузере.",
   "w_storage_error": "Браузер не даёт сохранить данные. Выключите приватный режим или откройте FinArs в другом браузере.",
   "w_linked": "Эта запись связана со складом или заказом. Измените её в FinArs на телефоне с Android.",
   "w_linked_bill": "Этот счёт связан со складом. Удалите его в FinArs на телефоне с Android.",
@@ -763,7 +769,10 @@ export default {
   "w_other_note": "Впишите доход из других источников, чтобы налог был точным.",
   "w_discard": "Отбросить введённое?",
   "w_discard_yes": "Отбросить",
-  "w_nothing": "Ничего не найдено."
+  "w_nothing": "Ничего не найдено.",
+  "w_inapp_title": "Откройте в браузере, прежде чем начать",
+  "w_inapp_ios": "Это окно другого приложения, записи в нём могут пропасть. Нажмите меню «•••» и выберите открытие в Safari.",
+  "w_inapp_android": "Это окно другого приложения, записи в нём могут пропасть. Нажмите меню «⋮» и выберите открытие в браузере."
  },
  "uk": {
   "save": "Зберегти",
@@ -971,7 +980,7 @@ export default {
   "w_restore_yes": "Завантажити",
   "w_install_title": "Додайте FinArs на початковий екран",
   "w_install_ios": "У Safari натисніть «Поширити», потім «На початковий екран». Без цього iPhone може стерти дані сайту, який ви не відкривали 7 днів.",
-  "w_trial": "Пробна версія. Поки не ведіть тут єдиний облік і частіше робіть копію.",
+  "w_trial": "Бета-версія. Зберігайте копію після змін: дані є лише в цьому браузері.",
   "w_storage_error": "Браузер не дає зберегти дані. Вимкніть приватний режим або відкрийте FinArs в іншому браузері.",
   "w_linked": "Цей запис пов’язаний зі складом або замовленням. Змініть його у FinArs на телефоні з Android.",
   "w_linked_bill": "Цей рахунок пов’язаний зі складом. Видаліть його у FinArs на телефоні з Android.",
@@ -1009,6 +1018,9 @@ export default {
   "w_other_note": "Впишіть дохід з інших джерел, щоб податок був точним.",
   "w_discard": "Відкинути введене?",
   "w_discard_yes": "Відкинути",
-  "w_nothing": "Нічого не знайдено."
+  "w_nothing": "Нічого не знайдено.",
+  "w_inapp_title": "Відкрийте в браузері, перш ніж почати",
+  "w_inapp_ios": "Це вікно іншого застосунку, записи в ньому можуть зникнути. Натисніть меню «•••» і виберіть відкриття в Safari.",
+  "w_inapp_android": "Це вікно іншого застосунку, записи в ньому можуть зникнути. Натисніть меню «⋮» і виберіть відкриття в браузері."
  }
 }

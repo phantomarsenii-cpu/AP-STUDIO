@@ -1,6 +1,6 @@
 // Работа без интернета. Сначала сеть (всегда свежая версия), при обрыве — сохранённое. Данные человека здесь не лежат.
-const NAME = 'finars-web-1'
-const FILES = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', ...['app', 'core', 'store', 'zip', 'backup', 'bill', 'icons', 'strings', 'mesh'].map(n => `js/${n}.js`), 'img/bill.html', ...['logo', 'logo_reference', 'qr_download', 'wave_top', 'wave_bottom_left', 'wave_bottom_right', 'icon-180', 'icon-192'].map(n => `img/${n}.png`)]
+const NAME = 'finars-web-2'
+const FILES = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', ...['app', 'core', 'store', 'zip', 'backup', 'bill', 'icons', 'strings', 'mesh', 'funnel'].map(n => `js/${n}.js`), 'img/bill.html', ...['logo', 'logo_reference', 'qr_download', 'wave_top', 'wave_bottom_left', 'wave_bottom_right', 'icon-180', 'icon-192'].map(n => `img/${n}.png`)]
 addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES)).then(() => skipWaiting())))
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('finars-web-') && n !== NAME).map(n => caches.delete(n)))).then(() => clients.claim())))
 addEventListener('fetch', e => {

@@ -6,6 +6,7 @@ import { billHtml, renderPages, makePdf, billNumber, billFileName } from './bill
 import { icon } from './icons.js'
 import STRINGS from './strings.js'
 import { startMesh } from './mesh.js'
+import { step } from './funnel.js'
 
 // ------------------------------------------------------------------ тексты
 const LANGS = { pl: 'Polski', en: 'English', ru: 'Русский', uk: 'Українська' }
@@ -124,7 +125,10 @@ const segment = (name, options, cur) => `<div class="seg" role="group" data-seg=
 const isPhone = () => /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
 const inFrame = () => { try { return self !== top } catch { return true } }
-const installCard = () => (isPhone() && !installed() && !inFrame() ? `<section class="card row full"><span class="badge">${icon('add')}</span><div class="grow"><h2 class="t">${t('w_install_title')}</h2><p class="dim small">${t('w_install_ios')}</p></div></section>` : '')
+/** Открыто внутри Instagram, TikTok, Facebook: у них своя память, записи там легко потерять. */
+const inApp = () => /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Line\//i.test(navigator.userAgent)
+const inAppCard = () => (inApp() ? `<section class="card alert full"><h2 class="t">${t('w_inapp_title')}</h2><p class="small" style="margin-top:4px">${t(isPhone() ? 'w_inapp_ios' : 'w_inapp_android')}</p></section>` : '')
+const installCard = () => (isPhone() && !installed() && !inFrame() && !inApp() ? `<section class="card row full"><span class="badge">${icon('add')}</span><div class="grow"><h2 class="t">${t('w_install_title')}</h2><p class="dim small">${t('w_install_ios')}</p></div></section>` : '')
 const copyState = () => (data.web.lastBackup ? t('w_copy_last', dmy(data.web.lastBackup)) : t('w_copy_never'))
 
 // ------------------------------------------------------------------ экраны
@@ -137,6 +141,7 @@ view.start = () => {
   main.className = 'wide'
   return `<header><img src="img/logo.png" alt=""><h1>FinArs</h1></header>
   ${x ? `<a class="card alert full" href="#help"><p class="t red">${t('limit_exceeded_warning')}</p><p class="small">${left > 0 ? t('exceeded_deadline_left', left, dmy(x.deadline)) : left === 0 ? t('exceeded_deadline_today', dmy(x.deadline)) : t('exceeded_deadline_passed', dmy(x.deadline))}</p><p class="cyan t small" style="margin-top:8px">${t('limit_exceeded_cta')}</p></a>` : ''}
+  ${inAppCard()}
   ${empty ? `<section class="card empty full"><span class="badge">${icon('trend')}</span><p>${t('w_start_hint')}</p><button class="btn main" data-do="add">${t('w_first_sale')}</button><a class="btn" href="#more">${t('cb_file_restore')}</a></section>` : ''}
   <section class="card"><p class="dim">${t('w_balance', y)}</p><p class="big">${zl(s.profit)}</p>
     <div class="three"><div><span class="dim small">${t('legend_income')}</span><b class="green">${C.money(s.income)}</b></div><div><span class="dim small">${t('type_expense')}</span><b class="red">${C.money(s.expense)}</b></div><div><span class="dim small">${t('legend_tax')}</span><b>${C.money(s.tax)}</b></div></div></section>
@@ -341,6 +346,7 @@ function entryForm(e, isIncome = true) {
       if (e) list[list.findIndex(v => v.id === e.id)] = next; else list.push({ id: nextId(list), ...next })
     })
     const aside = C.yearStatus(T().entries, y, otherIncome(y)).tax - before
+    if (!e && income) step('sale')
     refresh(); toast(e ? t('entry_updated') : income && aside >= 0.01 ? t('saved_set_aside', C.money(aside)) : t('saved'))
   })
   form.addEventListener('seg', x => { income = x.detail === 'in'; $('[data-client]', form).hidden = !income; $('h1', form).textContent = title() })
@@ -417,6 +423,7 @@ async function saveBill(form) {
     d.files[bill.pdfFilePath] = key
     return id
   }, { put: { [key]: pdf } })
+  step('bill')
   toast(t('invoice_generated_toast', bill.pdfFileName)); location.hash = 'bill-' + id
 }
 
@@ -563,4 +570,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { if
 try { data = await loadData() ?? emptyData() } catch (e) { console.error(e); setTimeout(() => toast(t('w_storage_error')), 300) }
 render(true)
 startMesh($('#mesh'))
+if (installed()) step('home') // на iPhone у иконки своя память, поэтому «открыл» там второй раз не считаем
+else { step('open'); if (isPhone()) step('ios') }
 if ('serviceWorker' in navigator && !inFrame() && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {})
